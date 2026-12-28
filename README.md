@@ -31,8 +31,9 @@ already speaks it; the AX23 v2 is handled by its `TplinkRouterSG` client:
 ```python
 from tplinkrouterc6u import TplinkRouterProvider
 
-router = TplinkRouterProvider.get_client('http://192.168.0.1', 'your-admin-password')
-router.authorize()
+# get_client_safe() fingerprints the router first and logs in once, so a wrong
+# guess cannot trip the router's login lockout. On this model it picks TplinkRouterSG.
+router = TplinkRouterProvider.get_client_safe('http://192.168.0.1', 'your-admin-password')
 print(router.get_status().devices)
 print(router.get_ipv6_status().wan_ipv6_conn_status)
 router.logout()
@@ -68,13 +69,16 @@ For anyone trying to go further than the web API:
   filesystem to carve directly. The decryption method is documented by the
   OpenWrt port project (see below).
 - The **GPL source** TP-Link publishes (`GPL_AX23v2.tar.gz`) is the generic
-  OpenWrt base and does **not** contain the proprietary config-backup crypto.
+  OpenWrt base. A quick scan of its file names turned up no obvious config-backup
+  crypto, which lives in the proprietary userspace binaries rather than the GPL
+  tree; this was not an exhaustive search.
 - The encrypted **config backup** (`conf.bin`) does not open with the AES key
   published for older Archer models (e.g. the Archer C7 `0123456789abcdef`
   key/IV). Two backups from the same router differ from byte 0 with ~8.0 bits/byte
-  entropy and no repeated blocks — consistent with CBC and no fixed, shared key.
-  A working decryptor would require extracting the backup routine from the
-  decrypted rootfs. **Unsolved here.**
+  entropy and no repeated 16-byte blocks. That rules out ECB with a shared key but
+  not CBC with a per-backup random IV, so it says little about whether the key is
+  fixed. A working decryptor would most likely need the backup routine extracted
+  from the decrypted rootfs. **Unsolved here.**
 
 ## Related projects
 
