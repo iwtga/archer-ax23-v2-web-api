@@ -90,6 +90,17 @@ For anyone trying to go further than the web API:
   — another API wrapper covering the AX23 family.
 - [`ropbear/tmpcli`](https://github.com/ropbear/tmpcli) — the separate Tether
   Management Protocol (port 20002), not the web API documented here.
+- [`iwtga/tplink-aes-config`](https://github.com/iwtga/tplink-aes-config)
+  — decode/encode the device's AES-256-CBC config-backup `.bin` files.
+
+## Security posture
+
+See [`SECURITY-POSTURE.md`](SECURITY-POSTURE.md) for defensive notes on the stock
+firmware: the software bill of materials (EOL kernel/BusyBox/OpenSSL),
+the published command-injection CVE that affects 1.1.2
+([CVE-2026-126538](https://www.cve.org/CVERecord?id=CVE-2026-126538), fixed in
+1.2.1), and default-on services like `tddp` (UDP 1040) with a hardening note.
+Facts and public CVE only — no exploit code.
 
 ## Contributing
 
