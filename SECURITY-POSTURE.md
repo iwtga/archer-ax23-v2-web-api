@@ -6,24 +6,27 @@ proof-of-concept is included or intended.** Everything here is either public
 (a published CVE) or a plain observation of software versions and default
 services in the vendor firmware image.
 
-Observed on stock **1.1.2** (`...rel14122`, built 2025-07-21 / 2025-08-14),
-extracted from the public firmware image.
+Observed on stock **1.1.2** (built 2025-07-21 / 2025-08-14) and re-checked on
+the current **1.2.1 Build 20261026 rel.44263** (built 2025-10-26), both
+extracted from the public firmware images.
 
 ## 1. Software bill of materials (selected network-facing components)
 
-| Component | Version in stock 1.1.2 | Notes |
-|---|---|---|
-| Linux kernel | **4.4.60** | 4.4 series long end-of-life (2022); many public kernel CVEs since |
-| BusyBox | **1.19.4** | released **2012** |
-| OpenSSL | **1.1.1t** | the 1.1.1 branch reached EOL 2023-09-11; misses 1.1.1u/v/w fixes |
-| Dropbear SSH | **2019.78** | 2019; predates later fixes |
-| dnsmasq | **2.83** | 2021; post-DNSpooq but predates 2.85–2.90 fixes |
-| libcurl | **7.79.1** | 2021 |
-| miniupnpd | **2.2.2** | 2021 |
+| Component | Version (stock 1.1.2) | Version (stock 1.2.1) | Notes |
+|---|---|---|---|
+| Linux kernel | **4.4.60** | **4.4.60** (unchanged) | 4.4 series long end-of-life (2022); many public kernel CVEs since |
+| BusyBox | **1.19.4** | **1.19.4** (unchanged) | released **2012** |
+| OpenSSL | **1.1.1t** | **1.1.1t** (unchanged) | the 1.1.1 branch reached EOL 2023-09-11; misses 1.1.1u/v/w fixes |
+| Dropbear SSH | **2019.78** | **2019.78** (unchanged) | 2019; predates later fixes |
+| dnsmasq | **2.83** | **2.83** (unchanged) | 2021; post-DNSpooq but predates 2.85–2.90 fixes |
+| libcurl | **7.79.1** | **7.79.1** (unchanged) | 2021 |
+| miniupnpd | **2.2.2** | **2.2.2** (unchanged) | 2021 |
 
-A 2025 build still shipping a 2012 BusyBox and an EOL 4.4 kernel / EOL OpenSSL
-branch is the headline: the maintained-upstream posture is far behind calendar
-time. This is one concrete, non-exploit argument for the community
+The headline: **the 1.2.1 update that fixes CVE-2026-126538 (§2) refreshed none
+of these third-party components** — a late-2025 build still ships a 2012 BusyBox,
+an EOL 4.4 kernel, and the EOL OpenSSL 1.1.1 branch. The maintained-upstream
+posture is far behind calendar time. This is one concrete, non-exploit argument
+for the community
 [OpenWrt port](https://github.com/Sply-Dev/openwrt-archer-ax23-v2), which ships
 current kernel/OpenSSL/BusyBox.
 
